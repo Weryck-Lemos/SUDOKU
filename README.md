@@ -28,19 +28,19 @@ python sudoku_sat.py    # resolve o sudoku da atividade no terminal
 
 | | Regra | Cláusulas | Qtd. |
 |---|---|---|---|
-| R1 | Cada célula tem pelo menos um número | `(x₁ ∨ … ∨ x₉)` | 81 |
-| R2 | Cada célula tem no máximo um número | `(¬a ∨ ¬b)` por par de valores | 2.916 |
-| R3 | Um número não se repete na linha | `(¬a ∨ ¬b)` por par de células | 2.916 |
+| R1 | Cada célula tem pelo menos um número | (x₁ ∨ … ∨ x₉) | 81 |
+| R2 | Cada célula tem no máximo um número | (¬a ∨ ¬b) por par de valores | 2.916 |
+| R3 | Um número não se repete na linha | (¬a ∨ ¬b) por par de células | 2.916 |
 | R4 | Um número não se repete na coluna | idem | 2.916 |
 | R5 | Um número não se repete no quadrante | idem | 2.916 |
-| R6 | As pistas são verdadeiras | `(x)` por pista | 30 |
+| R6 | As pistas são verdadeiras | (x) por pista | 30 |
 
-- **"No máximo um"** vem de `¬(a ∧ b) ≡ (¬a ∨ ¬b)` (De Morgan), aplicado a cada um dos C(9,2) = 36 pares. R3, R4 e R5 usam a mesma regra, aplicada a linhas, colunas e quadrantes.
+- **"No máximo um"** vem de ¬(a ∧ b) ≡ (¬a ∨ ¬b) (De Morgan), aplicado a cada um dos C(9,2) = 36 pares. R3, R4 e R5 usam a mesma regra, aplicada a linhas, colunas e quadrantes.
 - **"No máximo uma vez" basta:** com 9 células e um número em cada, se nenhum se repete, todos aparecem exatamente uma vez (casa dos pombos).
 - R1 a R5 valem para qualquer sudoku; só a R6 depende da entrada. No sudoku da atividade são 11.775 cláusulas.
 
-**Solver.** Se a fórmula é SAT, o Glucose4 devolve um modelo em que exatamente 81 variáveis são verdadeiras, uma por célula. Cada uma é traduzida de volta para o símbolo (`583 → "7_1_2_3_2"`) e forma o tabuleiro resolvido. Se é UNSAT, as pistas se contradizem e o sudoku não tem solução. A função `solucao_valida` confere a resposta sem usar o solver.
+**Solver.** Se a fórmula é SAT, o Glucose4 devolve um modelo em que exatamente 81 variáveis são verdadeiras, uma por célula. Cada uma é traduzida de volta para o símbolo (583 → "7_1_2_3_2") e forma o tabuleiro resolvido. Se é UNSAT, as pistas se contradizem e o sudoku não tem solução. A função solucao_valida confere a resposta sem usar o solver.
 
 ## Interface
 
-Digite as pistas (as setas movem o cursor) e clique em Resolver ou tecle Enter. As pistas aparecem em preto, a solução em azul e as pistas repetidas em vermelho.
+Digite as pistas e clique em Resolver ou tecle Enter. As pistas aparecem em preto, a solução em azul e as pistas repetidas em vermelho.

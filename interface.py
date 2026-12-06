@@ -3,10 +3,6 @@ import tkinter as tk
 
 from sudoku_sat import SUDOKU_ATIVIDADE, resolver
 
-
-SETAS = {"Up": (-1, 0), "Down": (1, 0), "Left": (0, -1), "Right": (0, 1)}
-
-
 def escrever(i, j, valor, cor="#000000"):
     celulas[i][j].delete(0, "end")
     celulas[i][j].insert(0, str(valor) if valor else "")
@@ -20,10 +16,7 @@ def limpar():
 
 
 def tecla(evento, l, c):
-    if evento.keysym in SETAS:
-        dl, dc = SETAS[evento.keysym]
-        celulas[(l + dl) % 9][(c + dc) % 9].focus_set()
-    elif evento.char and evento.char in "123456789":
+    if evento.char and evento.char in "123456789":
         escrever(l, c, evento.char)
         limpar()
     elif evento.keysym in ("BackSpace", "Delete", "space", "0"):
